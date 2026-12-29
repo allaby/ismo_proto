@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-12-29T15:33:32.229Z",
+  "totalConfigured": 17,
+  "totalActiveChecked": 8,
+  "totalPassed": 8,
+  "totalFailed": 0,
+  "results": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/allaby",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": false,
+      "finalUrl": "https://github.com/allaby",
+      "durationMs": 134,
+      "error": null
+    },
+    {
+      "id": "poupouloupou",
+      "label": "Poupouloupou.com",
+      "url": "https://poupouloupou.com",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": false,
+      "finalUrl": "https://poupouloupou.com/",
+      "durationMs": 167,
+      "error": null
+    },
+    {
+      "id": "teolls",
+      "label": "teolls.com",
+      "url": "https://teolls.com",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": true,
+      "finalUrl": "https://pulselog.com/",
+      "durationMs": 373,
+      "error": null
+    },
+    {
+      "id": "occazetneuf",
+      "label": "occazetneuf.com",
+      "url": "https://www.occazetneuf.com",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": false,
+      "finalUrl": "https://www.occazetneuf.com/",
+      "durationMs": 232,
+      "error": null
+    },
+    {
+      "id": "qualitat-group",
+      "label": "qualitat-group.net",
+      "url": "https://qualitat-group.net",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": false,
+      "finalUrl": "https://qualitat-group.net/",
+      "durationMs": 133,
+      "error": null
+    },
+    {
+      "id": "siab-benin",
+      "label": "siab-benin.com",
+      "url": "https://siab-benin.com",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": false,
+      "finalUrl": "https://siab-benin.com/",
+      "durationMs": 150,
+      "error": null
+    },
+    {
+      "id": "emmaccorporation",
+      "label": "emmaccorporation.com",
+      "url": "https://emmaccorporation.com",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": true,
+      "finalUrl": "https://emmaccorporation.com/fr/",
+      "durationMs": 4345,
+      "error": null
+    },
+    {
+      "id": "osmat",
+      "label": "Osmat.ca",
+      "url": "https://osmat.ca",
+      "configuredStatus": "active",
+      "httpStatus": 200,
+      "ok": true,
+      "redirected": false,
+      "finalUrl": "https://osmat.ca/",
+      "durationMs": 679,
+      "error": null
+    }
+  ]
+}
