@@ -1,6 +1,14 @@
 import { PROFILE } from '../data/profile';
+import { getCopy } from '../data/i18n';
+import { Locale } from '../types/portfolio';
 
-export function AboutSection() {
+interface AboutSectionProps {
+  locale: Locale;
+}
+
+export function AboutSection({ locale }: AboutSectionProps) {
+  const t = getCopy(locale);
+
   return (
     <section
       id="a-propos"
@@ -11,10 +19,10 @@ export function AboutSection() {
           {/* Présentation */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              À propos
+              {t.about.title}
             </h2>
             <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[56ch]">
-              {PROFILE.aboutText}
+              {t.about.text}
             </p>
           </div>
 
@@ -22,14 +30,14 @@ export function AboutSection() {
           <div className="lg:col-span-7 divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
             <div className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
               <h3 className="sm:col-span-4 text-sm font-semibold text-slate-900 dark:text-white">
-                Formation
+                {t.about.educationLabel}
               </h3>
               <div className="sm:col-span-8">
                 <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-white">
-                  {PROFILE.education.degree}
+                  {t.about.degree}
                 </p>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  {PROFILE.education.institution} ·{' '}
+                  {t.about.institution} ·{' '}
                   <span className="font-mono tabular-nums">
                     {PROFILE.education.period}
                   </span>
@@ -39,19 +47,19 @@ export function AboutSection() {
 
             <div className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
               <h3 className="sm:col-span-4 text-sm font-semibold text-slate-900 dark:text-white">
-                Langues
+                {t.about.languagesLabel}
               </h3>
               <p className="sm:col-span-8 text-sm text-slate-600 dark:text-slate-300">
-                {PROFILE.languages.join(' · ')}
+                {t.about.languagesValue}
               </p>
             </div>
 
             <div className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
               <h3 className="sm:col-span-4 text-sm font-semibold text-slate-900 dark:text-white">
-                Localisation
+                {t.about.locationLabel}
               </h3>
               <p className="sm:col-span-8 text-sm text-slate-600 dark:text-slate-300">
-                {PROFILE.location}
+                {t.hero.stats.locationValue}
               </p>
             </div>
           </div>

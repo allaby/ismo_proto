@@ -1,3 +1,5 @@
+export type Locale = 'fr' | 'en';
+
 export type LinkStatus = 'active' | 'archived' | 'internal' | 'unverified';
 
 export interface ExternalLinkEntry {

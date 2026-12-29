@@ -10,35 +10,26 @@ import {
   Mail,
   X,
 } from 'lucide-react';
-import { ProjectItem } from '../types/portfolio';
+import { Locale, ProjectItem } from '../types/portfolio';
 import { getLinkEntry } from '../data/links';
+import { getCopy } from '../data/i18n';
 import { ProjectCover } from './ProjectCover';
 
 interface ProjectModalProps {
+  locale: Locale;
   project: ProjectItem | null;
   onClose: () => void;
   onNavigate: (direction: 'prev' | 'next') => void;
 }
 
-const CATEGORY_LABELS: Record<ProjectItem['category'], string> = {
-  'saas-business': 'SaaS / Métier',
-  'corporate-ecommerce': 'Corporate / E-commerce',
-  other: 'Autres projets',
-};
-
-const STATUS_LABELS = {
-  active: 'En ligne (vérifié)',
-  archived: 'Archivé / Accès restreint',
-  internal: 'Application interne / Accès restreint',
-  unverified: 'Archivé / Accès restreint',
-} as const;
-
 export function ProjectModal({
+  locale,
   project,
   onClose,
   onNavigate,
 }: ProjectModalProps) {
   const [copied, setCopied] = useState(false);
+  const t = getCopy(locale);
 
   useEffect(() => {
     setCopied(false);
@@ -66,6 +57,11 @@ export function ProjectModal({
 
   const link = getLinkEntry(project.linkId);
   const isActiveLink = link.status === 'active' && Boolean(link.url);
+  const localized = t.projects.items[project.id];
+  const organization = localized?.organization ?? project.organization;
+  const summary = localized?.summary ?? project.summary;
+  const technicalScope = localized?.technicalScope ?? project.technicalScope;
+  const linkNote = localized?.linkNote ?? link.note;
 
   const handleCopyDomain = async () => {
     try {
@@ -101,12 +97,12 @@ export function ProjectModal({
               {project.index}
             </span>
             <span aria-hidden="true">·</span>
-            <span>{CATEGORY_LABELS[project.category]}</span>
-            {project.organization && (
+            <span>{t.projects.tabs[project.category]}</span>
+            {organization && (
               <>
                 <span aria-hidden="true">·</span>
                 <span className="font-medium text-slate-700 dark:text-slate-200">
-                  {project.organization}
+                  {organization}
                 </span>
               </>
             )}
@@ -115,7 +111,7 @@ export function ProjectModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fermer la fenêtre"
+            aria-label={t.projects.modal.close}
             className="inline-flex items-center justify-center w-9 h-9 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
@@ -136,17 +132,17 @@ export function ProjectModal({
               {project.title}
             </h2>
             <p className="mt-2.5 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              {project.summary}
+              {summary}
             </p>
           </div>
 
           {/* Périmètre technique */}
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">
-              Résumé technique
+              {t.projects.modal.technicalSummary}
             </h3>
             <ul className="space-y-2.5">
-              {project.technicalScope.map((item) => (
+              {technicalScope.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
@@ -161,7 +157,7 @@ export function ProjectModal({
           {/* Stack */}
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
-              Stack technique
+              {t.projects.modal.techStack}
             </h3>
             <p className="font-mono text-sm text-slate-800 dark:text-slate-200">
               {project.stack.join(' · ')}
@@ -177,18 +173,18 @@ export function ProjectModal({
                 ) : (
                   <Lock className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 )}
-                <span>{STATUS_LABELS[link.status]}</span>
+                <span>{t.projects.modal.statusLabels[link.status]}</span>
               </span>
               {link.lastChecked && (
                 <span className="font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400">
                   {link.httpCode ? `HTTP ${link.httpCode} · ` : ''}
-                  vérifié le {link.lastChecked}
+                  {t.projects.modal.checkedOn} {link.lastChecked}
                 </span>
               )}
             </div>
-            {link.note && (
+            {linkNote && (
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {link.note}
+                {linkNote}
               </p>
             )}
             <p className="font-mono text-xs text-slate-500 dark:text-slate-400 break-all">
@@ -205,7 +201,7 @@ export function ProjectModal({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors"
               >
-                <span>Visiter le site</span>
+                <span>{t.projects.modal.visitSite}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             ) : (
@@ -219,12 +215,12 @@ export function ProjectModal({
                     {copied ? (
                       <>
                         <Check className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                        <span>Domaine copié</span>
+                        <span>{t.projects.domainCopied}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-4 h-4" />
-                        <span>Copier le domaine</span>
+                        <span>{t.projects.copyDomain}</span>
                       </>
                     )}
                   </button>
@@ -235,7 +231,7 @@ export function ProjectModal({
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Me contacter au sujet de ce projet</span>
+                  <span>{t.projects.modal.contactProject}</span>
                 </a>
               </>
             )}
@@ -250,14 +246,14 @@ export function ProjectModal({
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Projet précédent</span>
+            <span>{t.projects.modal.prevProject}</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigate('next')}
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
           >
-            <span>Projet suivant</span>
+            <span>{t.projects.modal.nextProject}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

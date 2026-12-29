@@ -3,10 +3,17 @@ import { ArrowDownRight, ExternalLink } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { HERO_IMAGE } from '../data/projects';
 import { getLinkEntry } from '../data/links';
+import { getCopy } from '../data/i18n';
+import { Locale } from '../types/portfolio';
 
-export function Hero() {
+interface HeroProps {
+  locale: Locale;
+}
+
+export function Hero({ locale }: HeroProps) {
   const [imageError, setImageError] = useState(false);
   const githubLink = getLinkEntry('github');
+  const t = getCopy(locale);
 
   return (
     <section
@@ -19,7 +26,7 @@ export function Hero() {
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-4">
-                {PROFILE.role} · {PROFILE.location}
+                {t.hero.role} · {t.hero.stats.locationValue}
               </p>
 
               <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06] text-[clamp(2.25rem,4.6vw,3.9rem)] max-w-2xl">
@@ -27,7 +34,7 @@ export function Hero() {
               </h1>
 
               <p className="mt-6 text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-[60ch]">
-                {PROFILE.heroHook}
+                {t.hero.hook}
               </p>
 
               {/* Badges clés sobres */}
@@ -48,7 +55,7 @@ export function Hero() {
                 href="#projets"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
               >
-                <span>Voir les projets</span>
+                <span>{t.hero.viewProjects}</span>
                 <ArrowDownRight className="w-4 h-4" />
               </a>
 
@@ -71,7 +78,7 @@ export function Hero() {
             {!imageError ? (
               <img
                 src={HERO_IMAGE}
-                alt="Poste de travail minimaliste de développement web en lumière naturelle"
+                alt={t.hero.imageAlt}
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}
                 className="w-full h-full object-cover lg:absolute lg:inset-0"
@@ -79,7 +86,7 @@ export function Hero() {
             ) : (
               <div className="w-full h-full min-h-[260px] flex flex-col justify-end p-8 bg-gradient-to-br from-slate-100 via-white to-blue-50 dark:from-slate-900 dark:via-slate-950 dark:to-blue-950/40">
                 <p className="font-mono text-xs text-blue-600 dark:text-blue-400 mb-2">
-                  {PROFILE.location}
+                  {t.hero.stats.locationValue}
                 </p>
                 <p className="font-display text-2xl font-bold text-slate-900 dark:text-white">
                   {PROFILE.fullName}
@@ -92,27 +99,35 @@ export function Hero() {
         {/* Bandeau de synthèse pleine largeur */}
         <div className="mt-14 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
           <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Expérience</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t.hero.stats.experienceLabel}
+            </p>
             <p className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white tabular-nums">
-              5+ ans
+              {t.hero.stats.experienceValue}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Localisation</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t.hero.stats.locationLabel}
+            </p>
             <p className="mt-1 font-medium text-slate-900 dark:text-white">
-              {PROFILE.location}
+              {t.hero.stats.locationValue}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Langues</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t.hero.stats.languagesLabel}
+            </p>
             <p className="mt-1 font-medium text-slate-900 dark:text-white">
-              {PROFILE.languages.join(', ')}
+              {t.hero.stats.languagesValue}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Spécialité</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t.hero.stats.specialtyLabel}
+            </p>
             <p className="mt-1 font-medium text-slate-900 dark:text-white">
-              Applications web &amp; MySQL
+              {t.hero.stats.specialtyValue}
             </p>
           </div>
         </div>
